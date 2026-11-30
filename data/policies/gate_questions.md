@@ -10,8 +10,8 @@
    Expected: Within 24 hours of delivery. (source: refunds.md)
 4. Q: What is the minimum order value for free delivery?
    Expected: ₹499 in item subtotal after discounts, excluding delivery fees. (source: delivery.md)
-5. Q: My stuff hasn't shown up. What compensation can I get if my express order arrives 40 minutes after the promised time?
-   Expected: ₹50 wallet credit, requested within 24 hours of delivery, unless the delay was caused by an incorrect address or customer unavailability. (source: delivery.md)
+5. Q: My order came 40 minutes late, do I get anything?
+   Expected: ₹50 wallet credit for express orders, requested within 24 hours of delivery, unless the delay was caused by an incorrect address or customer unavailability. (source: delivery.md)
 6. Q: How far in advance can I book a scheduled delivery slot?
    Expected: Up to 2 days. (source: delivery.md)
 7. Q: The shop ran out of my product and offered another one. How long do I have to decide?
@@ -25,7 +25,7 @@
 11. Q: What is the cancellation fee for a prepaid order worth ₹30 after packing starts but before dispatch?
     Expected: ₹30, because the ₹40 fee is capped at the amount paid. (source: cancellations.md)
 12. Q: When will QuickCart automatically cancel an order if the store cannot fulfil any items?
-    Expected: Within the policy's automatic cancellation rule, at 45 minutes after order confirmation if no items can be fulfilled. (source: cancellations.md)
+    Expected: 45 minutes after order confirmation. (source: cancellations.md)
 13. Q: What is the maximum payable order amount allowed for COD?
     Expected: ₹1,500, including delivery charges, subject to COD eligibility. (source: payments.md)
 14. Q: My payment failed but the money was deducted. When will it come back?
@@ -37,11 +37,11 @@
 
 16. Q: Do you sell electronics?
     Expected: I don't know / not covered
-17. Q: Does QuickCart offer a monthly membership subscription?
+17. Q: My stuff hasn't shown up at all, what do I do?
     Expected: I don't know / not covered
-18. Q: Can I earn loyalty points on my purchases?
+18. Q: Can I change my delivery address after the order is dispatched?
     Expected: I don't know / not covered
-19. Q: Does QuickCart provide gift wrapping?
-    Expected: I don't know / not covered
+19. Q: Can I get my COD refund to UPI instead of the wallet?
+    Expected: I don't know / not covered for switching to UPI. The policy only specifies wallet credit within 24 hours after approval.
 20. Q: Can I download a GST invoice for my business purchases?
     Expected: I don't know / not covered
