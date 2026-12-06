@@ -1,0 +1,80 @@
+(.venv) PS E:\Automation\quickcart-support-copilot> python -m pytest tests/test_chunking.py -v -s
+============================= test session starts ==============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\Automation\quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Automation\quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 7 items                                                               
+
+tests/test_chunking.py::test_two_sections_give_two_chunks PASSED
+tests/test_chunking.py::test_chunk_has_source_and_selection PASSED
+tests/test_chunking.py::test_heading_is_in_text PASSED
+tests/test_chunking.py::test_title_line_is_skipped PASSED
+tests/test_chunking.py::test_last_section_is_kept PASSED
+tests/test_chunking.py::test_no_headings_gives_no_chunks PASSED
+tests/test_chunking.py::test_load_all_chunks_finds_twenty PASSED
+
+============================== 7 passed in 0.10s ===============================
+
+(.venv) PS E:\Automation\quickcart-support-copilot> python -m pytest -v
+============================= test session starts ==============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\Automation\quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Automation\quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 28 items                                                              
+
+tests/test_api.py::test_health_returns_ok PASSED                          [  3%]
+tests/test_api.py::test_chat_valid_question_returns_200 PASSED            [  7%]
+tests/test_api.py::test_chat_missing_question_returns_422 PASSED          [ 10%]
+tests/test_api.py::test_chat_number_question_returns_422 PASSED           [ 14%]
+tests/test_api.py::test_chat_empty_question_returns_422 PASSED            [ 17%]
+tests/test_api.py::test_chat_get_returns_405 PASSED                       [ 21%]
+tests/test_api.py::test_unknown_route_returns_404 PASSED                  [ 25%]
+tests/test_api.py::test_chat_llm_down_returns_503 PASSED                  [ 28%]
+tests/test_chunking.py::test_two_sections_give_two_chunks PASSED          [ 32%]
+tests/test_chunking.py::test_chunk_has_source_and_selection PASSED        [ 35%]
+tests/test_chunking.py::test_heading_is_in_text PASSED                    [ 39%]
+tests/test_chunking.py::test_title_line_is_skipped PASSED                 [ 42%]
+tests/test_chunking.py::test_last_section_is_kept PASSED                  [ 46%]
+tests/test_chunking.py::test_no_headings_gives_no_chunks PASSED           [ 50%]
+tests/test_chunking.py::test_load_all_chunks_finds_twenty PASSED          [ 53%]
+tests/test_embeddings.py::test_dot_product_hand_example PASSED            [ 57%]
+tests/test_embeddings.py::test_vector_length_three_four PASSED            [ 60%]
+tests/test_embeddings.py::test_cosine_identical PASSED                    [ 64%]
+tests/test_embeddings.py::test_cosine_unrelated PASSED                    [ 67%]
+tests/test_embeddings.py::test_cosine_opposite PASSED                     [ 71%]
+tests/test_embeddings.py::test_cosine_zero_vector PASSED                  [ 75%]
+tests/test_llm_client.py::test_valid_reply_returns_five_keys PASSED       [ 78%]
+tests/test_llm_client.py::test_broken_json_returns_safe_error PASSED      [ 82%]
+tests/test_llm_client.py::test_missing_key_returns_safe_error PASSED      [ 85%]
+tests/test_llm_client.py::test_success_and_error_have_same_keys PASSED    [ 89%]
+tests/test_models.py::test_valid_answer_is_accepted PASSED                [ 92%]
+tests/test_models.py::test_confidence_above_1_is_rejected PASSED          [ 96%]
+tests/test_models.py::test_missing_needs_human_is_rejected PASSED         [100%]
+
+============================== 28 passed in 8.31s ==============================
+
+Total chunks: 22
+e:\Automation\quickcart-support-copilot\data\policies\cancellations.md | Cancellation before packing | 53 words
+e:\Automation\quickcart-support-copilot\data\policies\cancellations.md | Cancellation after packing | 62 words
+e:\Automation\quickcart-support-copilot\data\policies\cancellations.md | Automatic cancellation | 41 words
+e:\Automation\quickcart-support-copilot\data\policies\cancellations.md | Exceptions | 31 words
+e:\Automation\quickcart-support-copilot\data\policies\delivery.md | Delivery slots | 50 words
+e:\Automation\quickcart-support-copilot\data\policies\delivery.md | Delivery charges | 44 words
+e:\Automation\quickcart-support-copilot\data\policies\delivery.md | Late delivery compensation | 55 words
+e:\Automation\quickcart-support-copilot\data\policies\delivery.md | Serviceable areas | 42 words
+e:\Automation\quickcart-support-copilot\data\policies\gate_questions.md | Answerable | 370 words
+e:\Automation\quickcart-support-copilot\data\policies\gate_questions.md | Out of scope | 111 words
+e:\Automation\quickcart-support-copilot\data\policies\payments.md | Supported payment methods | 44 words
+e:\Automation\quickcart-support-copilot\data\policies\payments.md | Cash-on-delivery limits | 51 words
+e:\Automation\quickcart-support-copilot\data\policies\payments.md | Failed payments and auto-reversal | 50 words
+e:\Automation\quickcart-support-copilot\data\policies\payments.md | QuickCart wallet | 43 words
+e:\Automation\quickcart-support-copilot\data\policies\refunds.md | Refund timelines | 48 words
+e:\Automation\quickcart-support-copilot\data\policies\refunds.md | Damaged or missing items | 58 words
+e:\Automation\quickcart-support-copilot\data\policies\refunds.md | Perishable items | 38 words
+e:\Automation\quickcart-support-copilot\data\policies\refunds.md | How to raise a refund | 43 words
+e:\Automation\quickcart-support-copilot\data\policies\substitutions.md | When items are substituted | 51 words
+e:\Automation\quickcart-support-copilot\data\policies\substitutions.md | Price differences | 55 words
+e:\Automation\quickcart-support-copilot\data\policies\substitutions.md | Accepting or rejecting substitutions | 47 words
+e:\Automation\quickcart-support-copilot\data\policies\substitutions.md | Restricted substitutions | 34 words
