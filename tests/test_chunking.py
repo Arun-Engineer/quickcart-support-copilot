@@ -39,4 +39,4 @@ def test_no_headings_gives_no_chunks():
 def test_load_all_chunks_finds_twenty():
     chunks = load_all_chunks()
 
-    assert len(chunks) == 22
+    assert len(chunks) == 20
