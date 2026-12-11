@@ -73,3 +73,18 @@ tests/test_vector_store.py::test_search_respects PASSED                   [100%]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ======================== 33 passed, 2 warnings in 5.26s ========================
+
+Q: Can I get a refund on spoiled milk?
+  0.391 | refunds.md | Perishable items
+  0.596 | refunds.md | How to raise a refund
+  0.607 | refunds.md | Damaged or missing items
+
+Q: My order came 40 minutes late, do I get anything?
+  0.475 | delivery.md | Late delivery compensation
+  0.569 | refunds.md | Damaged or missing items
+  0.645 | cancellations.md | Automatic cancellation
+
+Q: Do you sell electronics?
+  0.772 | substitutions.md | Price differences
+  0.774 | refunds.md | Perishable items
+  0.782 | delivery.md | Serviceable areas
