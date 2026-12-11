@@ -44,7 +44,7 @@ def load_all_chunks():
     for file in sorted(POLICY_DIR.glob("*.md")):
         read = file.read_text(encoding="utf-8")
 
-        created_chunk = chunk_by_heading(read, file)
+        created_chunk = chunk_by_heading(read, file.name)
         chunks.extend(created_chunk)
 
     return chunks
