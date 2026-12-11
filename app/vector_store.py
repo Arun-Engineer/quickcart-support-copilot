@@ -21,7 +21,7 @@ def search(question, k = 3):
 
     collection = get_collection()
     question_embedding = get_embedding(question)
-    results = collection.query(query_embeddings = [question_embedding], n_result = k)
+    results = collection.query(query_embeddings = [question_embedding], n_results = k)
 
     hits = []
     for i in range(len(results["ids"][0])):
@@ -36,11 +36,7 @@ def search(question, k = 3):
     return hits
 
 def make_chunk_id(chunk):
-    body = " ".join(chunk).strip()
-
-    return {
-        "text": body["source"] + "::" + body["section"]
-    }
+    return chunk["source"] + "::" + chunk["section"]
 
 def ingest():
     collection = get_collection()
@@ -53,9 +49,9 @@ def ingest():
 
     for chunk in chunks:
         ids.append(make_chunk_id(chunk))
-        embeddings.append(get_embedding(chunk))
+        embeddings.append(get_embedding(chunk["text"]))
         documents.append(chunk["text"])
-        metadatas.append(dict(chunk["source"], chunk("section")))
+        metadatas.append({"source": chunk["source"], "section": chunk["section"]})
 
     collection.upsert(ids= ids, embeddings = embeddings, documents = documents, metadatas = metadatas)
     return collection.count()

@@ -1,0 +1,75 @@
+quickcart-support-copilot> python -m pytest tests/test_vector_store.py -v
+============================= test session starts ==============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: \quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 5 items                                                               
+
+tests/test_vector_store.py::test_search_finds_refund_chunk PASSED         [ 20%]
+tests/test_vector_store.py::test_make_chunk_id PASSED                     [ 40%]
+tests/test_vector_store.py::test_ingest_stores_three PASSED               [ 60%]
+tests/test_vector_store.py::test_ingest_twice_still_three PASSED          [ 80%]
+tests/test_vector_store.py::test_search_respects PASSED                   [100%]
+
+=============================== warnings summary ===============================
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  \quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 1 warning in 12.10s =========================
+
+quickcart-support-copilot> python -m pytest -v
+============================= test session starts ==============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- \quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: \quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 33 items                                                              
+
+tests/test_api.py::test_health_returns_ok PASSED                          [  3%]
+tests/test_api.py::test_chat_valid_question_returns_200 PASSED            [  6%]
+tests/test_api.py::test_chat_missing_question_returns_422 PASSED          [  9%]
+tests/test_api.py::test_chat_number_question_returns_422 PASSED           [ 12%]
+tests/test_api.py::test_chat_empty_question_returns_422 PASSED            [ 15%]
+tests/test_api.py::test_chat_get_returns_405 PASSED                       [ 18%]
+tests/test_api.py::test_unknown_route_returns_404 PASSED                  [ 21%]
+tests/test_api.py::test_chat_llm_down_returns_503 PASSED                  [ 24%]
+tests/test_chunking.py::test_two_sections_give_two_chunks PASSED          [ 27%]
+tests/test_chunking.py::test_chunk_has_source_and_selection PASSED        [ 30%]
+tests/test_chunking.py::test_heading_is_in_text PASSED                    [ 33%]
+tests/test_chunking.py::test_title_line_is_skipped PASSED                 [ 36%]
+tests/test_chunking.py::test_last_section_is_kept PASSED                  [ 39%]
+tests/test_chunking.py::test_no_headings_gives_no_chunks PASSED           [ 42%]
+tests/test_chunking.py::test_load_all_chunks_finds_twenty PASSED          [ 45%]
+tests/test_embeddings.py::test_dot_product_hand_example PASSED            [ 48%]
+tests/test_embeddings.py::test_vector_length_three_four PASSED            [ 51%]
+tests/test_embeddings.py::test_cosine_identical PASSED                    [ 54%]
+tests/test_embeddings.py::test_cosine_unrelated PASSED                    [ 57%]
+tests/test_embeddings.py::test_cosine_opposite PASSED                     [ 60%]
+tests/test_embeddings.py::test_cosine_zero_vector PASSED                  [ 63%]
+tests/test_llm_client.py::test_valid_reply_returns_five_keys PASSED       [ 66%]
+tests/test_llm_client.py::test_broken_json_returns_safe_error PASSED      [ 69%]
+tests/test_llm_client.py::test_missing_key_returns_safe_error PASSED      [ 72%]
+tests/test_llm_client.py::test_success_and_error_have_same_keys PASSED    [ 75%]
+tests/test_models.py::test_valid_answer_is_accepted PASSED                [ 78%]
+tests/test_models.py::test_confidence_above_1_is_rejected PASSED          [ 81%]
+tests/test_models.py::test_missing_needs_human_is_rejected PASSED         [ 84%]
+tests/test_vector_store.py::test_search_finds_refund_chunk PASSED         [ 87%]
+tests/test_vector_store.py::test_make_chunk_id PASSED                     [ 90%]
+tests/test_vector_store.py::test_ingest_stores_three PASSED               [ 93%]
+tests/test_vector_store.py::test_ingest_twice_still_three PASSED          [ 96%]
+tests/test_vector_store.py::test_search_respects PASSED                   [100%]
+
+=============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 33 passed, 2 warnings in 5.26s ========================

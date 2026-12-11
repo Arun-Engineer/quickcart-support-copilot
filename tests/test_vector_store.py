@@ -1,7 +1,7 @@
 from app.vector_store import make_chunk_id, ingest, search
 
 FAKE_CHUNKS = [
-    {"text": "Refund timelines: UPI refunds take 2-4 hours.", "source": "refunds.md", "section": "Refunds timelines"},
+    {"text": "Refund timelines: UPI refunds take 2-4 hours.", "source": "refunds.md", "section": "Refund timelines"},
     {"text": "Delivery slots: We deliver from 7 AM to 11 PM.", "source": "delivery.md", "section": "Delivery slots"},
     {"text": "QuickCart wallet: Maximum balance is 10,000.", "source": "payments.md", "section": "QuickCart wallet"},
 ]
@@ -31,3 +31,35 @@ def test_search_finds_refund_chunk(monkeypatch, tmp_path):
     assert hits[0]["source"] == "refunds.md"
     assert hits[0]["section"] == "Refund timelines"
     assert round(hits[0]["distance"], 4) == 0.0
+
+def test_make_chunk_id():
+    chunk = {"text": "anything", "source": "refunds.md", "section": "Refund timelines"}
+
+    chunk_id = make_chunk_id(chunk)
+
+    assert chunk_id == "refunds.md::Refund timelines"
+
+def test_ingest_stores_three(monkeypatch, tmp_path):
+    use_fakes(monkeypatch, tmp_path)
+
+    ingest_stores = ingest()
+
+    assert ingest_stores == 3
+
+def test_ingest_twice_still_three(monkeypatch, tmp_path):
+
+    use_fakes(monkeypatch, tmp_path)
+
+    ingest_once = ingest()
+
+    ingest_twice = ingest()
+
+    assert ingest_twice == 3
+
+def test_search_respects(monkeypatch, tmp_path):
+    use_fakes(monkeypatch, tmp_path)
+
+    ingest()
+    hits = search("How many sick leaves can i avail", k =2)
+
+    assert len(hits) == 2
