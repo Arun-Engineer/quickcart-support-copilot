@@ -186,4 +186,50 @@ Question: I cancelled my prepaid order before packing. When will my UPI refund a
 distance: No hits found
 Answer: I dont know based on our policies. Let me connect with a support agent.
 
-(.venv) PS E:\Automation\quickcart-support-copilot> 
+fixed output
+quickcart-support-copilot> python -m pytest tests/test_rag.py -v
+============================================================================= test session starts ==============================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\Automation\quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Automation\quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 7 items                                                                                                                                                               
+
+tests/test_rag.py::test_build_context_lables_every_hit PASSED                                                                                                             [ 14%]
+tests/test_rag.py::test_should_abstain_when_no_hits PASSED                                                                                                                [ 28%]
+tests/test_rag.py::test_should_not_abstain_for_close_hits PASSED                                                                                                          [ 42%]
+tests/test_rag.py::test_should_abstain_for_far_hits PASSED                                                                                                                [ 57%]
+tests/test_rag.py::test_answer_question_abstains_without_calling_llm PASSED                                                                                               [ 71%]
+tests/test_rag.py::test_answer_question_returns_citations PASSED                                                                                                          [ 85%]
+tests/test_rag.py::test_answer_question_answers_at_exact_threshold PASSED   
+
+quickcart-support-copilot> python -m pytest -q
+........................................                                                                                                                                  [100%]
+=============================================================================== warnings summary ===============================================================================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  \quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+40 passed, 2 warnings in 1.26s
+
+quickcart-support-copilot> python -m playground_rag.py -v
+Question: Do you sell electronics?
+distance: 0.7716948986053467
+Answer: I dont know based on our policies. Let me connect with a support agent.
+
+Question: The milk I bought was spoiled. Can I get a refund?
+distance: 0.40914422273635864
+Answer: Yes, you can get a refund for spoiled milk if you report it within 2 hours of delivery and provide photographic evidence.
+
+Question: Can I change my delivery address after the order is dispatched?
+distance: 0.538557231426239
+Answer: I dont know
+
+Question: I cancelled my prepaid order before packing. When will my UPI refund arrive?
+distance: 0.3748323321342468
+Answer: Your UPI refund will arrive within 2–4 hours after approval.
