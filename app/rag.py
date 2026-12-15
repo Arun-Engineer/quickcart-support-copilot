@@ -1,4 +1,5 @@
 import json
+import time
 
 from openai import OpenAI
 
@@ -6,6 +7,8 @@ from app.vector_store import search
 
 RAG_MODEL = "gpt-4o-mini"
 ABSTAIN_THRESHOLD = 0.6
+MAX_ATTEMPTS = 3
+BASE_WAIT_SECONDS = 1
 IDK_MESSAGE = "I dont know based on our policies. Let me connect with a support agent."
 
 RAG_SYSTEM_PROMPT = """ You are QuickCart's customer support assistant.
@@ -57,3 +60,15 @@ def answer_question(question):
     user_message = "Context:\n" + context + "Question: " + question
     reply = call_rag_llm(user_message)
     return {"answer": reply.get("answer", IDK_MESSAGE), "citations": reply.get("citations", []), "needs_human": reply.get("needs_human", True), "abstained": False}
+
+def call_llm_with_retry(user_message):
+    wait_seconds = BASE_WAIT_SECONDS
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return call_rag_llm(user_message)
+        except Exception as error:
+            if attempt == MAX_ATTEMPTS:
+                raise
+            print(f"Attempt {attempt} failed: {error}. Retrying in {wait_seconds}s")
+            time.sleep(wait_seconds)
+            wait_seconds = wait_seconds * 2
