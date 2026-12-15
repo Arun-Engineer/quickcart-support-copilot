@@ -1,4 +1,5 @@
 from app.rag import build_context, should_abstain, answer_question, call_llm_with_retry, IDK_MESSAGE
+import pytest
 
 CLOSE_HITS = [
     {"text": "Perishable items: report within 2 hours with a photo", "source": "refunds.md", "section": "Perishable items", "distance": 0.391},
@@ -91,5 +92,25 @@ def test_retry_succeeds_on_third_attempt(monkeypatch):
     result = call_llm_with_retry("hi")
 
     assert result["answer"] == "ok"
+    assert len(calls) == 3
+    assert waits == [1, 2]
+
+def test_retry_gives_up_after_max_attempts(monkeypatch):
+    calls = []
+    waits = []
+
+    def fake_llm_always_fails(user_message):
+        calls.append(user_message)
+        raise TimeoutError("LLM Down")
+
+    def fake_sleep(seconds):
+        waits.append(seconds)
+
+    monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_always_fails)
+    monkeypatch.setattr("app.rag.time.sleep", fake_sleep)
+
+    with pytest.raises(TimeoutError):
+        call_llm_with_retry("hi")
+
     assert len(calls) == 3
     assert waits == [1, 2]
