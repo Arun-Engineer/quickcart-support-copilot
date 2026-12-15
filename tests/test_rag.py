@@ -1,4 +1,4 @@
-from app.rag import build_context, should_abstain, answer_question, IDK_MESSAGE
+from app.rag import build_context, should_abstain, answer_question, call_llm_with_retry, IDK_MESSAGE
 
 CLOSE_HITS = [
     {"text": "Perishable items: report within 2 hours with a photo", "source": "refunds.md", "section": "Perishable items", "distance": 0.391},
@@ -71,3 +71,25 @@ def test_answer_question_answers_at_exact_threshold(monkeypatch):
 
     assert result["abstained"] is False
     assert result["needs_human"] is False
+
+def test_retry_succeeds_on_third_attempt(monkeypatch):
+    calls = []
+    waits = []
+
+    def fake_llm_fails_twice(user_message):
+        calls.append(user_message)
+        if len(calls)< 3:
+            raise TimeoutError("LLM busy")
+        return {"answer": "ok", "citations": [], "needs_human": False}
+
+    def fake_sleep(seconds):
+        waits.append(seconds)
+
+    monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_fails_twice)
+    monkeypatch.setattr("app.rag.time.sleep", fake_sleep)
+
+    result = call_llm_with_retry("hi")
+
+    assert result["answer"] == "ok"
+    assert len(calls) == 3
+    assert waits == [1, 2]

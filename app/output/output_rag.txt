@@ -233,3 +233,17 @@ Answer: I dont know
 Question: I cancelled my prepaid order before packing. When will my UPI refund arrive?
 distance: 0.3748323321342468
 Answer: Your UPI refund will arrive within 2–4 hours after approval.
+
+\quickcart-support-copilot> python -m pytest -q
+.........................................                                                                                                                                 [100%]
+=============================================================================== warnings summary ===============================================================================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 2 warnings in 1.33s
