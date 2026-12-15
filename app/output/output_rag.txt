@@ -103,3 +103,87 @@ FAILED tests/test_rag.py::test_answer_question_abstain_with_exact_threshold - As
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 39 passed, 2 warnings in 1.46s
+
+
+(.venv) PS \quickcart-support-copilot> python -m pytest tests/test_rag.py -v
+==================================================================================== test session starts ====================================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- \quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: \quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 7 items                                                                                                                                                                            
+
+tests/test_rag.py::test_build_context_lables_every_hit PASSED                                                                                                                          [ 14%]
+tests/test_rag.py::test_should_abstain_when_no_hits PASSED                                                                                                                             [ 28%]
+tests/test_rag.py::test_should_not_abstain_for_close_hits PASSED                                                                                                                       [ 42%]
+tests/test_rag.py::test_should_abstain_for_far_hits PASSED                                                                                                                             [ 57%]
+tests/test_rag.py::test_answer_question_abstains_without_calling_llm PASSED                                                                                                            [ 71%]
+tests/test_rag.py::test_answer_question_returns_citations PASSED                                                                                                                       [ 85%]
+tests/test_rag.py::test_answer_question_answers_at_exact_threshold PASSED
+
+quickcart-support-copilot> python -m pytest -v
+==================================================================================== test session starts ====================================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: \quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 40 items                                                                                                                                                                           
+
+tests/test_api.py::test_health_returns_ok PASSED                                                                                                                                       [  2%]
+tests/test_api.py::test_chat_valid_question_returns_200 PASSED                                                                                                                         [  5%]
+tests/test_api.py::test_chat_missing_question_returns_422 PASSED                                                                                                                       [  7%]
+tests/test_api.py::test_chat_number_question_returns_422 PASSED                                                                                                                        [ 10%]
+tests/test_api.py::test_chat_empty_question_returns_422 PASSED                                                                                                                         [ 12%]
+tests/test_api.py::test_chat_get_returns_405 PASSED                                                                                                                                    [ 15%]
+tests/test_api.py::test_unknown_route_returns_404 PASSED                                                                                                                               [ 17%]
+tests/test_api.py::test_chat_llm_down_returns_503 PASSED                                                                                                                               [ 20%]
+tests/test_chunking.py::test_two_sections_give_two_chunks PASSED                                                                                                                       [ 22%]
+tests/test_chunking.py::test_chunk_has_source_and_selection PASSED                                                                                                                     [ 25%]
+tests/test_chunking.py::test_heading_is_in_text PASSED                                                                                                                                 [ 27%]
+tests/test_chunking.py::test_title_line_is_skipped PASSED                                                                                                                              [ 30%]
+tests/test_chunking.py::test_last_section_is_kept PASSED                                                                                                                               [ 32%]
+tests/test_chunking.py::test_no_headings_gives_no_chunks PASSED                                                                                                                        [ 35%]
+tests/test_chunking.py::test_load_all_chunks_finds_twenty PASSED                                                                                                                       [ 37%]
+tests/test_embeddings.py::test_dot_product_hand_example PASSED                                                                                                                         [ 40%]
+tests/test_embeddings.py::test_vector_length_three_four PASSED                                                                                                                         [ 42%]
+tests/test_embeddings.py::test_cosine_identical PASSED                                                                                                                                 [ 45%]
+tests/test_embeddings.py::test_cosine_unrelated PASSED                                                                                                                                 [ 47%]
+tests/test_embeddings.py::test_cosine_opposite PASSED                                                                                                                                  [ 50%]
+tests/test_embeddings.py::test_cosine_zero_vector PASSED                                                                                                                               [ 52%]
+tests/test_llm_client.py::test_valid_reply_returns_five_keys PASSED                                                                                                                    [ 55%]
+tests/test_llm_client.py::test_broken_json_returns_safe_error PASSED                                                                                                                   [ 57%]
+tests/test_llm_client.py::test_missing_key_returns_safe_error PASSED                                                                                                                   [ 60%]
+tests/test_llm_client.py::test_success_and_error_have_same_keys PASSED                                                                                                                 [ 62%]
+tests/test_models.py::test_valid_answer_is_accepted PASSED                                                                                                                             [ 65%]
+tests/test_models.py::test_confidence_above_1_is_rejected PASSED                                                                                                                       [ 67%]
+tests/test_models.py::test_missing_needs_human_is_rejected PASSED                                                                                                                      [ 70%]
+tests/test_rag.py::test_build_context_lables_every_hit PASSED                                                                                                                          [ 72%]
+tests/test_rag.py::test_should_abstain_when_no_hits PASSED                                                                                                                             [ 75%]
+tests/test_rag.py::test_should_not_abstain_for_close_hits PASSED                                                                                                                       [ 77%]
+tests/test_rag.py::test_should_abstain_for_far_hits PASSED                                                                                                                             [ 80%]
+tests/test_rag.py::test_answer_question_abstains_without_calling_llm PASSED                                                                                                            [ 82%]
+tests/test_rag.py::test_answer_question_returns_citations PASSED                                                                                                                       [ 85%]
+tests/test_rag.py::test_answer_question_answers_at_exact_threshold PASSED                                                                                                              [ 87%]
+tests/test_vector_store.py::test_search_finds_refund_chunk PASSED                                                                                                                      [ 90%]
+tests/test_vector_store.py::test_make_chunk_id PASSED                                                                                                                                  [ 92%]
+tests/test_vector_store.py::test_ingest_stores_three PASSED                                                                                                                            [ 95%]
+tests/test_vector_store.py::test_ingest_twice_still_three PASSED                                                                                                                       [ 97%]
+tests/test_vector_store.py::test_search_respects PASSED   
+
+Question: Do you sell electronics?
+distance: No hits found
+Answer: I dont know based on our policies. Let me connect with a support agent.
+
+Question: The milk I bought was spoiled. Can I get a refund?
+distance: No hits found
+Answer: I dont know based on our policies. Let me connect with a support agent.
+
+Question: Can I change my delivery address after the order is dispatched?
+distance: No hits found
+Answer: I dont know based on our policies. Let me connect with a support agent.
+
+Question: I cancelled my prepaid order before packing. When will my UPI refund arrive?
+distance: No hits found
+Answer: I dont know based on our policies. Let me connect with a support agent.
+
+(.venv) PS E:\Automation\quickcart-support-copilot> 
