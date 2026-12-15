@@ -57,11 +57,46 @@ def test_answer_question_returns_citations(monkeypatch):
     assert result["answer"] == "Report it within 2 hours with a photo"
     assert result["citations"] == ["refunds.md > Perishable items"]
 
-# def test_answer_question_abstain_with_exact_threshold(monkeypatch):
-#     monkeypatch.setattr("app.rag.search", lambda question, k=3: [{"text": "Some text", "source": "some_source.md", "section": "Some section", "distance": 0.6}])
-#     monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_must_not_be_called)
+def fake_search(question, k= 3):
+    return [{"text": "Some text", "source": "some_source.md", "section": "Some section", "distance": 0.6}]
 
-#     result = answer_question("Is this a test?")
+def test_answer_question_answers_at_exact_threshold(monkeypatch):
+    monkeypatch.setattr("app.rag.search", fake_search)
+    monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_good)
 
-#     assert result["abstained"] is True
-#     assert result["answer"] == IDK_MESSAGE
+    result = answer_question("Is this a test?")
+
+    assert result["abstained"] is False
+    assert result["needs_human"] is False
+
+def test_answer_question_abstains_without_calling_llm(monkeypatch):
+    monkeypatch.setattr("app.rag.ABSTAIN_THRESHOLD", 0.65)
+
+    monkeypatch.setattr(
+        "app.rag.search",
+        lambda question, k=3: [
+            {
+                "text": "Some text",
+                "source": "some_source.md",
+                "section": "Some section",
+                "distance": 0.70,
+            }
+        ],
+    )
+
+    monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_must_not_be_called)
+
+    result = answer_question("Is this a test?")
+
+    assert result["abstained"] is True
+    assert result["needs_human"] is True
+    assert result["citations"] == []
+
+def test_answer_question_returns_citations(monkeypatch):
+    monkeypatch.setattr("app.rag.search", fake_search_close)
+    monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_good)
+
+    result = answer_question("The milk I bought was spoiled. What should I do?")
+
+    assert result["needs_human"] is False
+    assert result["citations"] == ["refunds.md > Perishable items"]
