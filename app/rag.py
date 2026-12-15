@@ -13,10 +13,10 @@ Answer ONLY using the policy context given to you. Do not use outside knowledge.
 If the context does not contain the answer, reply "I dont know" and set needs_human to true.
 List the label of every context block you used, exactly as written inside the [].
 Reply in JSON with these keys:
-"answer" (string), "Citations" (list of strings), "needs_human" (true or false)."""
+"answer" (string), "citations" (list of strings), "needs_human" (true or false)."""
 
 def make_label(hit):
-    return hit["source"] + " --> " + hit["section"]
+    return hit["source"] + " > " + hit["section"]
 
 def call_rag_llm(user_message):
     client = OpenAI()
@@ -36,18 +36,17 @@ def build_context(hits):
     context = ""
     for hit in hits:
         label = make_label(hit)
-    context = context + "[" + label + "]\n" + hit["text"] + "\n\n"
+        context = context + "[" + label + "]\n" + hit["text"] + "\n\n"
     return context
 
-def should_abstain(hits, threshold):
-    if not hits == []:
-        top = hits[0]["distance"] 
 
-        if top > threshold:
-            return True
-        else:
-            return False
-    return True
+def should_abstain(hits, threshold):
+    if hits == []:
+        return True
+    top_distance = hits[0]["distance"]
+    if top_distance > threshold:
+        return True
+    return False
 
 def answer_question(question):
     hits = search(question)

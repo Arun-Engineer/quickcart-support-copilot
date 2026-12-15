@@ -4,3 +4,102 @@ Refund timelines: UPI 2-4 hours
 
 False
 True
+
+(.venv) PS \quickcart-support-copilot> python -m  pytest tests/test_rag.py -v
+==================================================================================== test session starts ====================================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 --quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: \quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 1 item                                                                                                                                                                             
+
+tests/test_rag.py::test_build_context_lables_every_hit PASSED                                                                                                                          [100%]
+
+
+(.venv) PS \quickcart-support-copilot> python -m pytest tests/test_rag.py -v
+==================================================================================== test session starts ====================================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- \quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Automation\quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 6 items                                                                                                                                                                            
+
+tests/test_rag.py::test_build_context_lables_every_hit PASSED                                                                                                                          [ 16%]
+tests/test_rag.py::test_should_abstain_when_no_hits PASSED                                                                                                                             [ 33%]
+tests/test_rag.py::test_should_not_abstain_for_close_hits PASSED                                                                                                                       [ 50%]
+tests/test_rag.py::test_should_abstain_for_far_hits PASSED                                                                                                                             [ 66%]
+tests/test_rag.py::test_answer_question_abstains_without_calling_llm PASSED                                                                                                            [ 83%]
+tests/test_rag.py::test_answer_question_returns_citations PASSED                                                                                                                       [100%]
+
+===================================================================================== warnings summary ======================================================================================
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  \quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================================================================== 6 passed, 1 warning in 2.30s ================================================================================
+(.venv) PS \quickcart-support-copilot> python -m pytest tests/test_rag.py -v
+==================================================================================== test session starts ====================================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- \quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: \quickcart-support-copilot
+plugins: anyio-4.16.0
+collected 7 items                                                                                                                                                                            
+
+tests/test_rag.py::test_build_context_lables_every_hit PASSED                                                                                                                          [ 14%]
+tests/test_rag.py::test_should_abstain_when_no_hits PASSED                                                                                                                             [ 28%]
+tests/test_rag.py::test_should_not_abstain_for_close_hits PASSED                                                                                                                       [ 42%]
+tests/test_rag.py::test_should_abstain_for_far_hits PASSED                                                                                                                             [ 57%]
+tests/test_rag.py::test_answer_question_abstains_without_calling_llm PASSED                                                                                                            [ 71%]
+tests/test_rag.py::test_answer_question_returns_citations PASSED                                                                                                                       [ 85%]
+tests/test_rag.py::test_answer_question_abstain_with_exact_threshold FAILED                                                                                                            [100%]
+
+========================================================================================= FAILURES ==========================================================================================
+_____________________________________________________________________ test_answer_question_abstain_with_exact_threshold _____________________________________________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000205F0210B90>
+
+    def test_answer_question_abstain_with_exact_threshold(monkeypatch):
+        monkeypatch.setattr("app.rag.search", lambda question, k=3: [{"text": "Some text", "source": "some_source.md", "section": "Some section", "distance": 0.6}])
+        monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_must_not_be_called)
+    
+>       result = answer_question("Is this a test?")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_rag.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\rag.py:58: in answer_question
+    reply = call_rag_llm(user_message)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_message = 'Context:\n[some_source.md > Some section]\nSome text\n\nQuestion: Is this a test?'
+
+    def fake_llm_must_not_be_called(user_message):
+>       raise AssertionError("LLM was called, but Layer 1 should have abstained.")
+E       AssertionError: LLM was called, but Layer 1 should have abstained.
+
+tests\test_rag.py:23: AssertionError
+===================================================================================== warnings summary ======================================================================================
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  \quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================================================================== short test summary info ==================================================================================
+FAILED tests/test_rag.py::test_answer_question_abstain_with_exact_threshold - AssertionError: LLM was called, but Layer 1 should have abstained.
+========================================================================== 1 failed, 6 passed, 1 warning in 1.01s ===========================================================================
+
+.venv) PS \quickcart-support-copilot> python -m pytest -q
+.......................................                                                                                                                                                [100%]
+===================================================================================== warnings summary ======================================================================================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  \quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  \quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+39 passed, 2 warnings in 1.46s
