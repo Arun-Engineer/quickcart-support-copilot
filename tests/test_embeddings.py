@@ -1,4 +1,4 @@
-from app.embeddings import *
+from app.embeddings import dot_product, vector_length, cosine_similarity
 
 def test_dot_product_hand_example():
 

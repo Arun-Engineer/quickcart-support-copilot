@@ -54,6 +54,7 @@ def test_ingest_twice_still_three(monkeypatch, tmp_path):
 
     ingest_twice = ingest()
 
+    assert ingest_once == 3
     assert ingest_twice == 3
 
 def test_search_respects(monkeypatch, tmp_path):
