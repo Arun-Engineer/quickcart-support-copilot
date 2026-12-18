@@ -10,4 +10,9 @@ class SupportAnswer(BaseModel):
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length = 1, max_length = 500)
-    
+
+class AskResponse(BaseModel):
+    answer: str
+    citations: list[str]
+    needs_human: bool
+    abstained: bool
