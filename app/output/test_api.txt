@@ -33,3 +33,36 @@ collected 1 item
 tests/test_api.py::test_chat_valid_question_returns_200 PASSED            [100%]
 
 ============================== 1 passed in 1.73s ===============================
+
+(.venv) PS E:\Automation\quickcart-support-copilot> python -m pytest tests/test_api.py -v
+==================================================================================== test session starts ====================================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\Automation\quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Automation\quickcart-support-copilot
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 10 items                                                                                                                                                                           
+
+tests/test_api.py::test_health_returns_ok PASSED                                                                                                                                       [ 10%]
+tests/test_api.py::test_chat_valid_question_returns_200 PASSED                                                                                                                         [ 20%]
+tests/test_api.py::test_chat_missing_question_returns_422 PASSED                                                                                                                       [ 30%]
+tests/test_api.py::test_chat_number_question_returns_422 PASSED                                                                                                                        [ 40%]
+tests/test_api.py::test_chat_empty_question_returns_422 PASSED                                                                                                                         [ 50%]
+tests/test_api.py::test_chat_get_returns_405 PASSED                                                                                                                                    [ 60%]
+tests/test_api.py::test_unknown_route_returns_404 PASSED                                                                                                                               [ 70%]
+tests/test_api.py::test_chat_llm_down_returns_503 PASSED                                                                                                                               [ 80%]
+tests/test_api.py::test_health_returns_ok_when_index_has_chunks PASSED                                                                                                                 [ 90%]
+tests/test_api.py::test_health_returns_503_when_index_empty PASSED                                                                                                                     [100%]
+
+===================================================================================== warnings summary ======================================================================================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  E:\Automation\quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  E:\Automation\quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================================================================== 10 passed, 2 warnings in 1.17s ===============================================================================
+(.venv) PS E:\Automation\quickcart-support-copilot> 

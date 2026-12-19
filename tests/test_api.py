@@ -14,12 +14,18 @@ def fake_ask_llm_down(question:str, temperature: float = 0,) -> dict:
     return {"answer": None, "confidence": 0, "needs_human": True, "tokens": 0,
             "error": "Could not reach OpenAI. Check Internet."}
 
+def fake_index_size_full():
+    return 20
+
+def fake_index_size_empty():
+    return 0
 
 #----------------------T1: Health -------------------
-def test_health_returns_ok():
+def test_health_returns_ok_when_index_has_chunks(monkeypatch):
+    monkeypatch.setattr("app.main.index_size", fake_index_size_full)
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {"status": "ok", "chunks": 20}
 
 #-----------------------T2: valid chat (LLM faked)------------------
 def test_chat_valid_question_returns_200(monkeypatch):
@@ -58,3 +64,9 @@ def test_chat_llm_down_returns_503(monkeypatch):
     response = client.post("/chat", json = {"question": "where is my order?"})
     assert response.status_code == 503
     assert response.json()["detail"]["needs_human"] is True
+
+def test_health_returns_503_when_index_empty(monkeypatch):
+    monkeypatch.setattr("app.main.index_size", fake_index_size_empty)
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json() == {"status": "degraded", "chunks": 0}
