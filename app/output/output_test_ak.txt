@@ -22,3 +22,42 @@ quickcart-support-copilot> python -m pytest -q
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 43 passed
+
+(.venv) PS \quickcart-support-copilot> python -m pytest -q
+.............................................                                                                                                                                          [100%]
+===================================================================================== warnings summary ======================================================================================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+ \quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  E:\Automation\quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed
+
+quickcart-support-copilot> python -m pytest tests/test_ask.py -v
+==================================================================================== test session starts ====================================================================================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 --quickcart-support-copilot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: quickcart-support-copilot
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 3 items                                                                                                                                                                            
+
+tests/test_ask.py::test_ask_returns_cited_answer PASSED                                                                                                                                [ 33%]
+tests/test_ask.py::test_ask_returns_422 PASSED                                                                                                                                         [ 66%]
+tests/test_ask.py::test_failing_fake PASSED                                                                                                                                            [100%]
+
+===================================================================================== warnings summary ======================================================================================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  uickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================================================================== 3 passed,
