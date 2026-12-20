@@ -59,7 +59,10 @@ def answer_question(question):
     context = build_context(hits)
     user_message = "Context:\n" + context + "Question: " + question
     reply = call_rag_llm(user_message)
-    return {"answer": reply.get("answer", IDK_MESSAGE), "citations": reply.get("citations", []), "needs_human": reply.get("needs_human", True), "abstained": False}
+    cleaned_citations = []
+    for citations in reply.get("citations", []):
+        cleaned_citations.append(citations.strip("[]"))
+    return {"answer": reply.get("answer", IDK_MESSAGE), "citations": cleaned_citations, "needs_human": reply.get("needs_human", True), "abstained": reply.get("needs_human", True)}
 
 def call_llm_with_retry(user_message):
     wait_seconds = BASE_WAIT_SECONDS
