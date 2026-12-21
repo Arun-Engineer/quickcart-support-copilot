@@ -42,9 +42,9 @@ def test_load_all_chunks_finds_twenty():
     assert len(chunks) == 20
 
 def test_chunk_size_fixed():
-    chunk_size_fixed = chunk_fixed_size()
-    assert chunk_size_fixed("ABCDEFGHIJ", 4, 1) == ["ABCD", "DEFG", "GHIJ", "J"]
-    assert chunk_size_fixed("AB", 4, 1) == ["AB"]
-    assert chunk_size_fixed("", 4, 1) == []
+    
+    assert chunk_fixed_size("ABCDEFGHIJ", 4, 1) == ["ABCD", "DEFG", "GHIJ", "J"]
+    assert chunk_fixed_size("AB", 4, 1) == ["AB"]
+    assert chunk_fixed_size("", 4, 1) == []
 
   
