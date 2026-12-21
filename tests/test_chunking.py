@@ -1,6 +1,6 @@
 # tests/test_chunking.py
 
-from app.chunking import chunk_by_heading, load_all_chunks
+from app.chunking import chunk_by_heading, load_all_chunks, chunk_fixed_size
 
 SAMPLE_TEXT = "# Refund Policy\n## Refund timelines\nUPI refunds take 2-4 hours.\n## Perishable items\nSpoiled milk is eligible within 2 hours."
 
@@ -40,3 +40,11 @@ def test_load_all_chunks_finds_twenty():
     chunks = load_all_chunks()
 
     assert len(chunks) == 20
+
+def test_chunk_size_fixed():
+    chunk_size_fixed = chunk_fixed_size()
+    assert chunk_size_fixed("ABCDEFGHIJ", 4, 1) == ["ABCD", "DEFG", "GHIJ", "J"]
+    assert chunk_size_fixed("AB", 4, 1) == ["AB"]
+    assert chunk_size_fixed("", 4, 1) == []
+
+  
