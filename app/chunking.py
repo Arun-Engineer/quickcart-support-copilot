@@ -49,3 +49,21 @@ def load_all_chunks():
 
     return chunks
 
+def chunk_fixed_size(text: str, size: int, overlap: int) -> list[str]:
+    if size <= 0:
+        raise ValueError("Chunk size must be greater than 0.")
+    if overlap >= size or overlap < 0:
+        raise ValueError("Overlap must be non-negative and strictly less than size.")
+
+    chunks = []
+    step = size - overlap
+    start = 0
+
+    while start < len(text):
+        chunks.append(text[start : start + size])
+        start += step
+
+    return chunks
+
+
+
