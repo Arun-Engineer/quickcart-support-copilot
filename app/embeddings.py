@@ -8,11 +8,13 @@ load_dotenv()
 
 EMDEDED_MODEL = "text-embedding-3-small"
 
+
 def get_embedding(text):
-    client = OpenAI(api_key = os.getenv("OPENAI_API_KEY"))
-    response = client.embeddings.create(model = EMDEDED_MODEL, input = text)
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    response = client.embeddings.create(model=EMDEDED_MODEL, input=text)
 
     return response.data[0].embedding
+
 
 def dot_product(a, b):
 
@@ -25,17 +27,18 @@ def dot_product(a, b):
 
     return sum(product)
 
+
 def vector_length(a):
 
     total = 0
 
     for i in range(len(a)):
-
         square = a[i] * a[i]
 
         total = total + square
 
     return math.sqrt(total)
+
 
 def cosine_similarity(a, b):
 

@@ -1,15 +1,13 @@
 from pathlib import Path
 
-POLICY_DIR = Path(__file__).parent.parent /"data"/ "policies"
+POLICY_DIR = Path(__file__).parent.parent / "data" / "policies"
+
 
 def make_chunk(source, section, lines):
     body = " ".join(lines).strip()
 
-    return {
-        "text": section + ": " + body,
-        "section": section,
-        "source": source
-    }
+    return {"text": section + ": " + body, "section": section, "source": source}
+
 
 def chunk_by_heading(text, source):
 
@@ -37,6 +35,7 @@ def chunk_by_heading(text, source):
 
     return chunks
 
+
 def load_all_chunks():
 
     chunks = []
@@ -48,6 +47,7 @@ def load_all_chunks():
         chunks.extend(created_chunk)
 
     return chunks
+
 
 def chunk_fixed_size(text: str, size: int, overlap: int) -> list[str]:
     if size <= 0:
@@ -64,6 +64,3 @@ def chunk_fixed_size(text: str, size: int, overlap: int) -> list[str]:
         start += step
 
     return chunks
-
-
-

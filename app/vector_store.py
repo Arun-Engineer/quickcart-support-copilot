@@ -8,20 +8,22 @@ from app.embeddings import get_embedding
 CHROMA_DIR = Path(__file__).parent.parent / "chroma_db"
 COLLECTION_NAME = "quickcart_policies"
 
+
 def get_collection():
-    client = chromadb.PersistentClient(path = str(CHROMA_DIR))
+    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
 
     return client.get_or_create_collection(
-        name = COLLECTION_NAME,
-        metadata = {"hnsw:space": "cosine"},
-        embedding_function = None,
+        name=COLLECTION_NAME,
+        metadata={"hnsw:space": "cosine"},
+        embedding_function=None,
     )
 
-def search(question, k = 3):
+
+def search(question, k=3):
 
     collection = get_collection()
     question_embedding = get_embedding(question)
-    results = collection.query(query_embeddings = [question_embedding], n_results = k)
+    results = collection.query(query_embeddings=[question_embedding], n_results=k)
 
     hits = []
     for i in range(len(results["ids"][0])):
@@ -30,13 +32,15 @@ def search(question, k = 3):
                 "text": results["documents"][0][i],
                 "source": results["metadatas"][0][i]["source"],
                 "section": results["metadatas"][0][i]["section"],
-                'distance': results["distances"][0][i],
+                "distance": results["distances"][0][i],
             }
         )
     return hits
 
+
 def make_chunk_id(chunk):
     return chunk["source"] + "::" + chunk["section"]
+
 
 def ingest():
     collection = get_collection()
@@ -53,5 +57,7 @@ def ingest():
         documents.append(chunk["text"])
         metadatas.append({"source": chunk["source"], "section": chunk["section"]})
 
-    collection.upsert(ids= ids, embeddings = embeddings, documents = documents, metadatas = metadatas)
+    collection.upsert(
+        ids=ids, embeddings=embeddings, documents=documents, metadatas=metadatas
+    )
     return collection.count()
