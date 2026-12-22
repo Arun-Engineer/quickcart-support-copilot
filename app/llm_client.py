@@ -20,6 +20,7 @@ Reply ONLY with a JSON object with exactly these keys:
 - "needs_human": true if a human agent should take over (angry customer, refund dispute, safety issue, or you are unsure), otherwise false
 """
 
+
 def parse_llm_reply(raw_text: str, tokens: int) -> dict:
     try:
         parsed = SupportAnswer.model_validate_json(raw_text)
@@ -27,14 +28,22 @@ def parse_llm_reply(raw_text: str, tokens: int) -> dict:
         result = error_result("LLM returned invalid JSON")
         result["tokens"] = tokens
         return result
-        
+
     result = parsed.model_dump()
     result["tokens"] = tokens
     result["error"] = None
     return result
 
+
 def error_result(message: str) -> dict:
-    return {"answer": None, "confidence": 0, "needs_human": True, "tokens": 0, "error": message}
+    return {
+        "answer": None,
+        "confidence": 0,
+        "needs_human": True,
+        "tokens": 0,
+        "error": message,
+    }
+
 
 def ask_llm(question: str, temperature: float = 0) -> dict:
     api_key = os.getenv("OPENAI_API_KEY")
@@ -42,17 +51,17 @@ def ask_llm(question: str, temperature: float = 0) -> dict:
     if api_key is None:
         raise ValueError("OPENAI_API_KEY is missing. Check your.env file.")
 
-    client = OpenAI(api_key = api_key)
+    client = OpenAI(api_key=api_key)
 
     try:
         response = client.chat.completions.create(
-            model = MODEL,
-            messages = [
+            model=MODEL,
+            messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": question},
             ],
-            temperature = temperature,
-            response_format = {"type": "json_object"},
+            temperature=temperature,
+            response_format={"type": "json_object"},
         )
 
     except AuthenticationError:
@@ -65,10 +74,8 @@ def ask_llm(question: str, temperature: float = 0) -> dict:
 
     return parse_llm_reply(raw_text, tokens)
 
-    
 
 if __name__ == "__main__":
-
     questions = [
         "How long does delivery usuallay take?",
         "My order was wrong and I want a refund NOW, this is the third time!.",

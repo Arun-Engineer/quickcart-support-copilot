@@ -18,22 +18,25 @@ List the label of every context block you used, exactly as written inside the []
 Reply in JSON with these keys:
 "answer" (string), "citations" (list of strings), "needs_human" (true or false)."""
 
+
 def make_label(hit):
     return hit["source"] + " > " + hit["section"]
+
 
 def call_rag_llm(user_message):
     client = OpenAI()
     response = client.chat.completions.create(
-        model= RAG_MODEL,
-        temperature= 0,
-        response_format= {"type": "json_object"},
-        messages= [
+        model=RAG_MODEL,
+        temperature=0,
+        response_format={"type": "json_object"},
+        messages=[
             {"role": "system", "content": RAG_SYSTEM_PROMPT},
             {"role": "user", "content": user_message},
         ],
     )
     raw_text = response.choices[0].message.content
     return json.loads(raw_text)
+
 
 def build_context(hits):
     context = ""
@@ -51,18 +54,30 @@ def should_abstain(hits, threshold):
         return True
     return False
 
+
 def answer_question(question):
     hits = search(question)
 
     if should_abstain(hits, ABSTAIN_THRESHOLD):
-        return {"answer": IDK_MESSAGE, "citations": [], "needs_human": True, "abstained": True}
+        return {
+            "answer": IDK_MESSAGE,
+            "citations": [],
+            "needs_human": True,
+            "abstained": True,
+        }
     context = build_context(hits)
     user_message = "Context:\n" + context + "Question: " + question
     reply = call_rag_llm(user_message)
     cleaned_citations = []
     for citations in reply.get("citations", []):
         cleaned_citations.append(citations.strip("[]"))
-    return {"answer": reply.get("answer", IDK_MESSAGE), "citations": cleaned_citations, "needs_human": reply.get("needs_human", True), "abstained": reply.get("needs_human", True)}
+    return {
+        "answer": reply.get("answer", IDK_MESSAGE),
+        "citations": cleaned_citations,
+        "needs_human": reply.get("needs_human", True),
+        "abstained": reply.get("needs_human", True),
+    }
+
 
 def call_llm_with_retry(user_message):
     wait_seconds = BASE_WAIT_SECONDS
