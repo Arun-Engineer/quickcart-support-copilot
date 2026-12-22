@@ -67,7 +67,7 @@ def answer_question(question):
         }
     context = build_context(hits)
     user_message = "Context:\n" + context + "Question: " + question
-    reply = call_rag_llm(user_message)
+    reply = call_llm_with_retry(user_message)
     cleaned_citations = []
     for citations in reply.get("citations", []):
         cleaned_citations.append(citations.strip("[]"))
