@@ -3,7 +3,7 @@ import time
 
 from openai import OpenAI
 
-from app.vector_store import search
+from app.hybrid_search import hybrid_search
 
 RAG_MODEL = "gpt-4o-mini"
 ABSTAIN_THRESHOLD = 0.6
@@ -56,7 +56,7 @@ def should_abstain(hits, threshold):
 
 
 def answer_question(question):
-    hits = search(question)
+    hits = hybrid_search(question)
 
     if should_abstain(hits, ABSTAIN_THRESHOLD):
         return {

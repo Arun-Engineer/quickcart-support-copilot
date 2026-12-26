@@ -73,7 +73,7 @@ def test_should_abstain_for_far_hits():
 
 
 def test_answer_question_abstains_without_calling_llm(monkeypatch):
-    monkeypatch.setattr("app.rag.search", fake_search_far)
+    monkeypatch.setattr("app.rag.hybrid_search", fake_search_far)
     monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_must_not_be_called)
 
     result = answer_question("Do you sell electronics?")
@@ -85,7 +85,7 @@ def test_answer_question_abstains_without_calling_llm(monkeypatch):
 
 
 def test_answer_question_returns_citations(monkeypatch):
-    monkeypatch.setattr("app.rag.search", fake_search_close)
+    monkeypatch.setattr("app.rag.hybrid_search", fake_search_close)
     monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_good)
 
     result = answer_question("The milk I bought was spoiled. What should I do?")
@@ -108,7 +108,7 @@ def fake_search_exact(question, k=3):
 
 
 def test_answer_question_answers_at_exact_threshold(monkeypatch):
-    monkeypatch.setattr("app.rag.search", fake_search_exact)
+    monkeypatch.setattr("app.rag.hybrid_search", fake_search_exact)
     monkeypatch.setattr("app.rag.call_rag_llm", fake_llm_good)
 
     result = answer_question("Is this a test?")
