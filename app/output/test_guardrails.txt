@@ -1,0 +1,24 @@
+
+tests/test_guardrails.py::test_phone_is_hidden_before_search PASSED
+tests/test_guardrails.py::test_phone_with_full_stop PASSED
+tests/test_guardrails.py::test_phone_email_hidden PASSED
+tests/test_guardrails.py::test_amount_is_not_hidden PASSED
+tests/test_guardrails.py::test_question_mark_is_kept []
+PASSEDRunning teardown with pytest sessionfinish...
+
+
+=============================================================================== warnings summary ===============================================================================
+.venv\Lib\site-packages\deepeval\tracing\tracing.py:1258: 687 warnings
+  quickcart-support-copilot\.venv\Lib\site-packages\deepeval\tracing\tracing.py:1258: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+ quickcart-support-copilot\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  quickcart-support-copilot\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+52 passed

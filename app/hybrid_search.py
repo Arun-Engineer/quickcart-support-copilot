@@ -58,7 +58,12 @@ def reciprocal_rank_fusion(vector_hits, bm25_hits, k=60):
     for hit in bm25_hits:
         chunk_id = make_chunk_id(hit)
         scores[chunk_id] = scores.get(chunk_id, 0) + 1 / (rank + k)
-        all_hits[chunk_id] = hit
+        if chunk_id in all_hits:
+            merged_hit = dict(all_hits[chunk_id])
+            merged_hit["bm25_score"] = hit["bm25_score"]
+            all_hits[chunk_id] = merged_hit
+        else:
+            all_hits[chunk_id] = hit
         rank = rank + 1
 
     def get_fused_score(chunk_id):
@@ -73,7 +78,10 @@ def reciprocal_rank_fusion(vector_hits, bm25_hits, k=60):
     return fused_hits
 
 
-def hybrid_search(question, bm25, chunks, k=3, pool_size=10):
+bm25, chunks = build_bm25_index()
+
+
+def hybrid_search(question, k=3, pool_size=10):
     vector_hits = search(question, k=pool_size)
     bm25_hits = bm25_search(bm25, chunks, question, k=pool_size)
     fused_hits = reciprocal_rank_fusion(vector_hits, bm25_hits)
