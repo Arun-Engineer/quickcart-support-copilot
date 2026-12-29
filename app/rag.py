@@ -4,6 +4,7 @@ import time
 from openai import OpenAI
 
 from app.hybrid_search import hybrid_search
+from app.guardrails import redact_pii
 
 RAG_MODEL = "gpt-4o-mini"
 ABSTAIN_THRESHOLD = 0.6
@@ -49,13 +50,14 @@ def build_context(hits):
 def should_abstain(hits, threshold):
     if hits == []:
         return True
-    top_distance = hits[0]["distance"]
+    top_distance = hits[0].get("distance", 0)
     if top_distance > threshold:
         return True
     return False
 
 
 def answer_question(question):
+    question = redact_pii(question)
     hits = hybrid_search(question)
 
     if should_abstain(hits, ABSTAIN_THRESHOLD):
